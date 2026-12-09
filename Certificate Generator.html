@@ -49,7 +49,7 @@ footer{padding:0 5vw 32px;color:var(--mut);font-size:12.5px;max-width:760px}
  <div class="err" id="err"></div>
  <button class="btn" id="lock" disabled>Lock it in</button>
  <div id="after" hidden>
-  <button class="btn" id="dl">Download PNG</button>
+  <button class="btn" id="dl">Download JPG</button>
   <button class="btn alt" id="share">Share</button>
   <button class="btn alt" id="edit">Edit details</button>
  </div>
@@ -75,7 +75,7 @@ $("#date").value=localISO();
 async function draw(){
  const c=CATS[key],img=await load(c.img);
  await Promise.all(['italic 600 40px "Playfair Display"','700 40px Poppins','40px "Great Vibes"','400 30px Inter'].map(f=>document.fonts.load(f)));
- cv.width=img.naturalWidth;cv.height=img.naturalHeight;$("#dim").textContent=cv.width+" × "+cv.height+" PNG";
+ cv.width=img.naturalWidth;cv.height=img.naturalHeight;$("#dim").textContent=cv.width+" × "+cv.height+" JPG";
  const g=cv.getContext("2d");g.drawImage(img,0,0);
  g.setTransform(cv.width/1477,0,0,cv.width/1477,0,0);g.textAlign="center";
  g.textBaseline="alphabetic";
@@ -100,10 +100,10 @@ $("#lock").onclick=()=>{const a=CATS[key].allow,e=$("#email").value.trim().toLow
  if(a.length&&!a.map(x=>x.toLowerCase()).includes(e)){$("#err").textContent="This email isn't on the list for this certificate.";return}
  $("#err").textContent="";locked=true;sync();draw()};
 $("#edit").onclick=()=>{locked=false;sync()};
-const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
-const fname=()=>`${key}-certificate-${$("#name").value.trim().replace(/\s+/g,"-").toLowerCase()}.png`;
+const blob=()=>new Promise(r=>cv.toBlob(r,"image/jpeg",0.95));
+const fname=()=>`${$("#name").value.trim().replace(/\s+/g,"-").toLowerCase()}_game-on-night.jpg`;
 $("#dl").onclick=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=fname();a.click()};
-$("#share").onclick=async()=>{const f=new File([await blob()],fname(),{type:"image/png"});
+$("#share").onclick=async()=>{const f=new File([await blob()],fname(),{type:"image/jpeg"});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"My certificate"})}catch(e){}}
  else $("#err").textContent="Sharing isn't supported here. Use Download instead."};
 addEventListener("hashchange",route);route();
